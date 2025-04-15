@@ -1,0 +1,36 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="mb-0">Новый пост</h2>
+        </div>
+
+        <div class="card-body">
+          <%= form_with(model: @post, url: posts_path, local: true) do |form| %>
+            <% if @post.errors.any? %>
+              <div class="alert alert-danger">
+                <h5><%= pluralize(@post.errors.count, "error") %> запретили сохранить пост:</h5>
+                <ul>
+                  <% @post.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="mb-3">
+              <%= form.label :body, "Текст поста", class: "form-label" %>
+              <%= form.text_area :body, class: "form-control", rows: 5, placeholder: "О чём вы думаете?" %>
+            </div>
+
+            <div class="d-grid gap-2">
+              <%= form.submit "Опубликовать", class: "btn btn-primary btn-lg" %>
+              <%= link_to "Отмена", posts_path, class: "btn btn-outline-secondary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
